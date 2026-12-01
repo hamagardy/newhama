@@ -1,0 +1,39 @@
+// Xallakanm QR redirect: hamagardy.com/xallaknm/<code>  (e.g. /xallaknm/jokercaffe)
+// Runs at the edge: the phone is sent to the App Store / Google Play at once;
+// the scan is logged to Supabase in the background (never slows the redirect).
+export const config = { runtime: 'edge' };
+
+const APP_STORE = 'https://apps.apple.com/app/id6755054379';
+const PLAY = 'https://play.google.com/store/apps/details?id=com.hamaagardy.xallakanm';
+const SB_URL = 'https://zgsrewwdghgbvhsblwzc.supabase.co';
+// Public (publishable) key, the same one inside the app. It can only call log_qr_scan.
+const SB_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_WxtJNZHyk46QAhQm3n5qDA_Ru7joFio';
+
+export default function handler(req, ctx) {
+  const url = new URL(req.url);
+  const code = (url.searchParams.get('code') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) || 'direct';
+  const ua = req.headers.get('user-agent') || '';
+  const platform = /iphone|ipad|ipod/i.test(ua) ? 'ios' : /android/i.test(ua) ? 'android' : 'other';
+
+  const log = fetch(SB_URL + '/rest/v1/rpc/log_qr_scan', {
+    method: 'POST',
+    headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_code: code, p_platform: platform, p_country: req.headers.get('x-vercel-ip-country') }),
+  }).catch(() => {});
+  if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(log);
+
+  const noStore = { 'Cache-Control': 'no-store' };
+  if (platform === 'ios') {
+    return new Response(null, { status: 302, headers: { ...noStore, Location: APP_STORE + '?ct=' + code } });
+  }
+  if (platform === 'android') {
+    const ref = encodeURIComponent('utm_source=qr&utm_campaign=' + code);
+    return new Response(null, { status: 302, headers: { ...noStore, Location: PLAY + '&referrer=' + ref } });
+  }
+  // Computer / unknown phone: a tiny page with both store buttons.
+  const html = '<!doctype html><html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xallakanm</title>'
+    + '<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:system-ui,sans-serif;background:#f5f5f5;color:#1a1a1a}'
+    + 'h1{color:#8B5E3C;margin:0 0 8px}a{display:block;width:240px;text-align:center;padding:14px;border-radius:14px;background:#1a1a1a;color:#fff;text-decoration:none;font-weight:700}</style></head>'
+    + '<body><h1>خاڵەکانم</h1><a href="' + APP_STORE + '?ct=' + code + '">App Store</a><a href="' + PLAY + '">Google Play</a></body></html>';
+  return new Response(html, { status: 200, headers: { ...noStore, 'Content-Type': 'text/html; charset=utf-8' } });
+}

@@ -190,6 +190,10 @@
       "destination": "/410.html"
     },
     {
+      "source": "/xallaknm/:code((?!data)[A-Za-z0-9-]+)",
+      "destination": "/api/q?code=:code"
+    },
+    {
       "source": "/:path*",
       "destination": "/index.html"
     }

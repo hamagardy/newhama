@@ -1,9 +1,16 @@
 [
   {
-    "id": "whatsapp-advertising-1",
-    "image": "https://www.hamagardy.com/whatsapp-advertising-banner-v3.gif",
-    "link": "https://wa.me/9647508176768",
+    "id": "joker-cafe-gold-sponsor",
+    "image": "https://www.hamagardy.com/joker-cafe-sponsor-offwhite.png",
+    "link": "https://joker-caffe.netlify.app",
     "duration": 5000,
-    "type": "whatsapp"
+    "type": "other"
+  },
+  {
+    "id": "joker-cafe-games",
+    "image": "https://www.hamagardy.com/joker-cafe-games-purple.png",
+    "link": "https://joker-caffe.netlify.app",
+    "duration": 5000,
+    "type": "other"
   }
 ]

@@ -1,15 +1,15 @@
 [
   {
     "id": "joker-cafe-gold-sponsor",
-    "image": "https://www.hamagardy.com/joker-cafe-sponsor-offwhite.png",
-    "link": "https://joker-caffe.netlify.app",
+    "image": "https://www.hamagardy.com/joker-cafe-sponsor-offwhite-large.gif",
+    "link": "https://joker-cafe.vercel.app",
     "duration": 5000,
     "type": "other"
   },
   {
     "id": "joker-cafe-games",
-    "image": "https://www.hamagardy.com/joker-cafe-games-purple.png",
-    "link": "https://joker-caffe.netlify.app",
+    "image": "https://www.hamagardy.com/joker-cafe-games-purple-large.gif",
+    "link": "https://joker-cafe.vercel.app",
     "duration": 5000,
     "type": "other"
   }

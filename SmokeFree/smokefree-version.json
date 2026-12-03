@@ -1,16 +1,16 @@
 {
   "ios": {
-    "minVersion": "1.0.0",
-    "latestVersion": "1.0.0"
+    "minVersion": "1.0.1",
+    "latestVersion": "1.0.1"
   },
   "android": {
     "minVersion": "1.0.0",
     "latestVersion": "1.0.0"
   },
   "message": {
-    "en": "A new version of SmokeFree is available with improvements and fixes.",
-    "ar": "يتوفر إصدار جديد من SmokeFree مع تحسينات وإصلاحات.",
-    "ku": "وەشانێکی نوێی SmokeFree بەردەستە لەگەڵ باشترکردن و چاککردنەوە.",
-    "tr": "SmokeFree'nin iyileştirmeler ve düzeltmeler içeren yeni bir sürümü mevcut."
+    "en": "Please update SmokeFree to keep using it: daily health news, challenges with friends, a faster AI quit plan and many fixes.",
+    "ar": "يرجى تحديث SmokeFree لمواصلة استخدامه: أخبار صحية يومية، تحديات مع الأصدقاء، خطة إقلاع أسرع بالذكاء الاصطناعي وإصلاحات كثيرة.",
+    "ku": "تکایە SmokeFree نوێ بکەرەوە بۆ بەردەوامبوون: هەواڵی تەندروستی ڕۆژانە، چالێنج لەگەڵ هاوڕێکانت، پلانی وازهێنانی خێراتر و چاککردنی زۆر.",
+    "tr": "Kullanmaya devam etmek için lütfen SmokeFree'yi güncelleyin: günlük sağlık haberleri, arkadaşlarla meydan okumalar, daha hızlı yapay zekâ bırakma planı ve birçok düzeltme."
   }
 }

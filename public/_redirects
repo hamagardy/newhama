@@ -1,0 +1,19 @@
+# Cloudflare Pages redirects — ported from vercel.json
+# Docs: https://developers.cloudflare.com/pages/configuration/redirects/
+#
+# IMPORTANT: do NOT add a "/* /index.html 200" SPA rule here. Pages applies
+# redirects "regardless of whether or not an asset matches the incoming
+# request", so that rule would swallow real assets. SPA fallback is automatic
+# on Pages because this project has no top-level 404.html.
+#
+# Vercel served these dead endpoints as /410.html with a 410/404 status.
+# Pages does not support rewrites with non-200 status codes, so these are
+# 301s to the same page instead. The content shown is identical; only the
+# status code and the final URL differ.
+
+/data                           /410.html  301
+/data.html                      /410.html  301
+/xallaknm/data                  /410.html  301
+/xallaknm/data.html             /410.html  301
+/xallaknm/data-standalone.html  /410.html  301
+/tools/*                        /410.html  301

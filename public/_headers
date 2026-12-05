@@ -1,0 +1,43 @@
+# Cloudflare Pages headers — ported from vercel.json
+# Docs: https://developers.cloudflare.com/pages/configuration/headers/
+# Note: rules are applied in file order and values are JOINED unless detached
+# with "! ". Keep Cache-Control out of the /* block so the asset rules below
+# are the only source of it.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.woopra.com https://www.snapchat.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.cdnfonts.com; font-src 'self' data: https://fonts.gstatic.com https://fonts.cdnfonts.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://*.woopra.com https://*.snapchat.com; media-src 'self' https://hamagardy.github.io; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.woopra.com https://www.snapchat.com; frame-src https://www.snapchat.com; object-src 'none'; base-uri 'none'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=63072000
+
+# Long-lived caching for static media. This is what stops repeat visitors
+# re-downloading the ~17 MB image set on every page view.
+/*.png
+  Cache-Control: public, max-age=31536000, immutable
+/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+/*.jpeg
+  Cache-Control: public, max-age=31536000, immutable
+/*.gif
+  Cache-Control: public, max-age=31536000, immutable
+/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+/*.avif
+  Cache-Control: public, max-age=31536000, immutable
+/*.svg
+  Cache-Control: public, max-age=31536000, immutable
+/*.ico
+  Cache-Control: public, max-age=31536000, immutable
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+# Vite emits content-hashed filenames here, so these are safe to pin forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Version feed polled by the SmokeFree apps — must never be cached stale.
+/smokefree-version.json
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
